@@ -238,3 +238,13 @@ Simon: the original UI (pills, indicators, colours, layout) was fine. Only the b
 - **New betting flow:** each slip leg has a To win / Spread switch. Tapping Spread converts the leg and pre-selects the ESPN/DraftKings line, with ±1 line chips beside it. A spread is now 2 taps (team, Spread) from the game card. Tapping the team again removes it.
 - **Shelved:** `design/betting-mockup.html` (rejected direction, kept for reference only).
 - **Verified:** side-by-side against `ff17ece` at 1366 px (same layout), and all 8 checks pass.
+
+## Player bets flow (2026-11-29)
+- **`+ Player` on each slip leg:** opens the selection builder on that game and team, with Anytime TD pre-selected.
+- **Player chips are ranked from ESPN's game summary:**
+  - The team's passing, rushing and receiving leaders come first, matched to the market (QB for passing, RB for rushing, receivers for receiving).
+  - Then in-game stats, then position.
+  - Players listed Out, IR, suspended or PUP are hidden; doubtful and questionable players are labelled.
+  - `espn.js detail()` now stores `g.leaders` and `g.injuries`.
+- **Builder:** the "Requirement 1" header is hidden for single bets, and the chips are compact. Styling is still the app's own pills.
+- **Measured:** an Anytime TD leg takes 5 taps (team, slip, + Player, player, Add) and no typing.

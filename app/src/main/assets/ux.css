@@ -16,3 +16,5 @@
 #ez-compact .leg-markets .ez-chip{min-height:30px;padding:3px 10px;font-size:12px}
 #ez-compact .ez-stake-chips{grid-column:1/-1}
 #ez-compact .ez-stake-chips .ez-chip{min-height:32px;padding:4px 12px;font-size:13px}
+#ez-compact .requirements .requirement-row:only-child .requirement-head{display:none}
+#ez-compact .compose-body .ez-chip{min-height:34px;padding:4px 12px;font-size:13px}
