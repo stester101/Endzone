@@ -85,7 +85,19 @@ Last updated: 2026-11-29. Working copy: `C:\Users\stest\Repos\Endzone-browser` (
 - Player chip ranking uses roster order when ESPN has no stats yet.
 - In a hidden browser pane, CSS animations don't run, so the drawer measures off-screen. It is fine when the pane is visible (Agent E verified this).
 
-**Next:** deployment to GitHub Pages is waiting for push approval. After that: Android parity review and the APK build, when authorised.
+## Deployment (2026-11-29, approved by Simon)
+- **Live:** https://stester101.github.io/Endzone/ (public). The site serves `app/src/main/assets` only.
+- **Branch:** `browser/dev` was pushed to origin. `main` and `friends-edition` are untouched, and no APK was built: `android.yml` runs only on `main` and `redesign/**`.
+- **Workflow:** `.github/workflows/pages.yml`. Each push to `browser/dev` runs `check-app`, `check-settlement` and `check-markets`, then deploys. It uses configure-pages v6, upload-pages-artifact v5 and deploy-pages v5. The first attempt failed on older action versions.
+- **Repo settings changed:**
+  - Pages enabled with build type "workflow".
+  - Deployment branch policy `browser/dev` added to the `github-pages` environment.
+- **Verified:**
+  - All assets return 200.
+  - The live page loads 16 ESPN games with no console errors.
+- Bets are stored per browser (localStorage). To move bets in, use Settings → Export on the device that has them, then Import on the site.
+
+**Next:** Android parity review and the APK build, when authorised.
 
 Labels: **[V]** verified in code or by running it · **[H]** historical requirement from the handover · **[P]** proposed.
 
