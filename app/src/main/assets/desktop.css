@@ -49,13 +49,54 @@
   }
   html body #ez-compact[data-page] .app > .games > article { margin: 0; min-width: 0; }
 
-  /* Bets list: two columns of bet cards */
+  /* Bets list: auto-fill grid across the full main column (3 cols at 1280; main column is ~826px there, so min is 260px) */
   html body #ez-compact[data-page] .app > .bets:not([hidden]) {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 8px; align-content: start; align-items: start;
   }
   html body #ez-compact[data-page] .app > .bets > * { min-width: 0; margin-top: 0; margin-bottom: 0; }
   html body #ez-compact[data-page] .app > .bets > :not([data-betcard]):not(article) { grid-column: 1 / -1; }
+  /* Cards are overflow:hidden grid items; their row track was sized before wrapped content (actions row) laid out,
+     so an expanded card overran its row and covered the next one. max-content height makes the track follow the card. */
+  html body #ez-compact[data-page] .app > .bets > article,
+  html body #ez-compact[data-page] .app > .bets > [data-betcard] { height: max-content; }
+
+  /* Bets sort strip: one compact inline row (all controls kept) */
+  html body #ez-compact[data-page="bets"] .app > .filters {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 0 12px 6px;
+  }
+  html body #ez-compact[data-page="bets"] .app > .filters .feedconnection { flex: 0 0 auto; width: auto; margin: 0 0 0 auto; order: 2; font-size: 11px; color: var(--muted); white-space: nowrap; }
+  html body #ez-compact[data-page="bets"] .app > .filters .ledgerlabels {
+    order: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
+    width: auto; height: auto; min-height: 0; padding: 0; border: 0; background: none; box-shadow: none;
+  }
+  html body #ez-compact[data-page="bets"] .app > .filters .ledgerlabels > span:empty { display: none; }
+  html body #ez-compact[data-page="bets"] .app > .filters .betidentityheading { display: inline-flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 10px; padding: 0; width: auto; height: auto; }
+  html body #ez-compact[data-page="bets"] .app > .filters .betsort {
+    display: inline-flex; align-items: center; gap: 4px; min-height: 30px; padding: 0 10px;
+    font-size: 12px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; background: var(--sunken);
+  }
+  html body #ez-compact[data-page="bets"] .app > .filters .betsort.active { color: var(--on-soft); background: var(--soft); border-color: var(--primary); }
+  html body #ez-compact[data-page="bets"] .app > .filters .statuscounts { display: inline-flex; flex-wrap: nowrap; align-items: center; gap: 6px; width: auto; }
+  html body #ez-compact[data-page="bets"] .app > .filters .statuscounts > span { width: auto; min-width: 20px; height: 20px; line-height: 20px; padding: 0 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  html body #ez-compact[data-page="bets"] .app > .filters .statuscounts > .good::after { content: " ahead"; font-weight: 500; }
+  html body #ez-compact[data-page="bets"] .app > .filters .statuscounts > .bad::after { content: " behind"; font-weight: 500; }
+  html body #ez-compact[data-page="bets"] .app > .filters .statuscounts > .pending::after { content: " level"; font-weight: 500; }
+
+  html body #ez-compact[data-page="bets"] .app > .filters .ledgerlabels span { min-height: 0; border: 0; background: none; padding: 0; border-radius: 0; }
+  html body #ez-compact[data-page="bets"] .app > .filters .ledgerlabels .betsort > span { font-size: 11px; line-height: 1; }
+  html body #ez-compact[data-page="bets"] .app > .filters .ledgerlabels .statuscounts > span { min-height: 0; padding: 0 8px; border-radius: 999px; color: #fff; }
+  html body #ez-compact[data-page="bets"] .app > .filters .ledgerlabels .betsort { min-height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--sunken); }
+  html body #ez-compact[data-page="bets"] .app > .filters .ledgerlabels .betsort.active { background: var(--soft); border-color: var(--primary); }
+  html body #ez-compact[data-page] .app > .bets > .ez-chips { height: max-content; }
+
+  /* Live: centred, responsive multi-column grid of feed cards */
+  html body #ez-compact[data-page="feed"] .app > .feed:not([hidden]) {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 10px; align-content: start; align-items: start; max-width: none; width: 100%; margin: 0;
+  }
+  html body #ez-compact[data-page="feed"] .app > .feed > * { min-width: 0; max-width: none; margin-top: 0; margin-bottom: 0; }
+  html body #ez-compact[data-page="feed"] .app > .feed > :is(h1, h2, h3, .feedhead, .empty, [role="status"]) { grid-column: 1 / -1; }
 
   /* Right column: Your action pinned top, betslip below it */
   html body #ez-compact[data-page] .app > .ez-sweat { grid-column: 3; grid-row: 2; margin: 0 12px 8px 0; align-self: start; }

@@ -33,3 +33,14 @@
 @media (prefers-reduced-motion:reduce){#ez-compact .ez-seg .th,#ez-compact .ez-chip{transition:none}#ez-compact .ez-chip.on{animation:none}}
 
 @media (max-width:1023.98px){#ez-compact .ez-sidebets{display:none}}
+
+/* Slip: one compact add row, sticky confirm, bigger leg controls */
+#ez-compact .ez-addrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px}
+#ez-compact .ez-addrow .market-launch{margin:0!important;min-height:40px;padding:6px 8px!important;border-radius:999px!important;font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:border-color .6s var(--smooth),transform .45s var(--spring)}
+#ez-compact .ez-addrow .market-launch:active{transform:scale(.96)}
+#ez-compact .slip .continue.save{position:sticky;bottom:0;z-index:3;box-shadow:0 -8px 16px var(--bg)}
+#ez-compact .slip [data-compose-draft],#ez-compact .slip [data-remove]{min-width:36px;min-height:36px}
+#ez-compact .ez-themebtn{display:inline-grid;place-items:center}
+#ez-compact .ez-marketchips{margin:4px 0 10px}
+#ez-compact .ez-market-select{font-size:12px;color:var(--muted)}
+#ez-compact .ez-gamebet{margin:6px 0 0;min-height:34px}
