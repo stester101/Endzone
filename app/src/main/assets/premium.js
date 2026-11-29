@@ -51,7 +51,7 @@ function renderBar(a){
 <div class="ez-sweat-count"><small>${live?'<span class="ez-pulse"></span>Live':'Open'}</small><b>${live||open.length}</b></div>
 </div>
 <div class="ez-legbar" aria-hidden="true">${total?seg('good')+seg('pending')+seg('bad')+seg('future'):''}</div>
-<div class="ez-sweat-legs">${parts}<button class="ez-sweat-go" data-sweatstart>Sweat mode</button></div>`;
+<div class="ez-sweat-legs">${parts}</div>`;
 }
 
 /* ---------- Live card accents ---------- */
@@ -115,7 +115,7 @@ root.addEventListener('click',e=>{
 });
 
 /* ---------- Shared API (window.EndzonePremium) ----------
-   Used by share slip and sweat mode. Native calls fall back to web APIs when the APK bridge is absent. */
+   Used by share slip. Native calls fall back to web APIs when the APK bridge is absent. */
 const native=()=>window.EndzoneNative||null;
 function haptic(pattern){
   const p=Array.isArray(pattern)?pattern:[pattern];
@@ -285,7 +285,6 @@ setTimeout(()=>{try{const m=localStorage.getItem(MSG_KEY);if(m){localStorage.rem
 const TOUR_KEY='endzone-tour-v1';
 const STEPS=[
   ['Your action bar','In play, to return and 7-day profit sit at the top. Tap it to open Bets.'],
-  ['Sweat mode','Full-screen live view of your open bets. The screen stays awake.'],
   ['Filter your bets','Use the Open, Won and Lost chips on Bets. The numbers show how many.'],
   ['Duplicate or share','Open a bet to duplicate it or share a slip picture.'],
   ['Move your bets','Settings > Export bets saves them to a file. Import it on another device to merge. Replay this tour there.']
@@ -311,38 +310,8 @@ root.addEventListener('click',e=>{
   tourI++;tourDraw();P.haptic(10);
 },true);
 document.addEventListener('keydown',e=>{if(tourEl&&e.key==='Escape')tourDone();});
-setTimeout(()=>{let seen=null;try{seen=localStorage.getItem(TOUR_KEY);}catch(e){seen='1';}if(!seen&&!root.querySelector('.ez-sweatmode:not([hidden])'))startTour();},1500);
+setTimeout(()=>{let seen=null;try{seen=localStorage.getItem(TOUR_KEY);}catch(e){seen='1';}if(!seen)startTour();},1500);
 
-/* ---------- Sweat mode (full-screen live view of open bets, screen kept awake) ---------- */
-const sweat=document.createElement('div');
-sweat.className='ez-sweatmode';sweat.hidden=true;sweat.setAttribute('role','dialog');sweat.setAttribute('aria-label','Sweat mode');
-(root.querySelector('.app')||root).appendChild(sweat);
-let sweating=false;
-function renderSweat(a){
-  const open=a.bets().filter(b=>b.state==='open');
-  const ret=open.reduce((s,b)=>s+num(a.returnOf(b)),0);
-  const legHtml=l=>{const g=a.game(l.game),c=P.legClass(l);let sg='';try{sg=a.signal(l).text||'';}catch(e){}
-    const score=g?esc(g.a+' '+g.as+'–'+g.hs+' '+g.h)+(g.state==='live'?' · '+esc(g.clock||'live'):g.state==='final'?' · Final':''):'';
-    return `<div class="ez-sw-leg ${c}"><i></i><span>${esc((P.legWho(l)?P.legWho(l)+" · ":"")+P.legLabel(l))}</span><small>${score}${sg?' · '+esc(sg):''}</small></div>`;};
-  sweat.innerHTML=`<div class="ez-sw-head"><div><small>SWEAT MODE · SCREEN STAYS ON</small><b>${open.length} open · ${money(ret)} to return</b></div><button data-swexit aria-label="Exit sweat mode">Done</button></div>
-<div class="ez-sw-list">${open.length?open.map(b=>`<article class="ez-sw-bet"><h4>${esc(b.name||'Bet')}<em>${money(num(b.stake))} → ${money(num(a.returnOf(b)))}</em></h4>${b.legs.map(legHtml).join('')}</article>`).join(''):'<p class="ez-sw-empty">No open bets to sweat.</p>'}</div>`;
-}
-function setSweat(on){
-  if(on===sweating)return;sweating=on;sweat.hidden=!on;
-  [...sweat.parentElement.children].forEach(el=>{if(el!==sweat&&el!==toast)el.inert=on;});
-  P.keepAwake(on);P.haptic(on?[40,40,40]:20);
-  if(on&&app())renderSweat(app());
-  if(on)setTimeout(()=>sweat.querySelector('[data-swexit]')?.focus(),50);
-}
-sweat.addEventListener('keydown',e=>{if(e.key==='Escape')setSweat(false);});
-P.onRender(a=>{if(sweating)renderSweat(a);});
-P.setSweat=setSweat;P.isSweating=()=>sweating;
-root.addEventListener('click',e=>{
-  if(e.target.closest('[data-swexit]')){setSweat(false);return;}
-  if(e.target.closest('[data-sweatstart]')){e.stopPropagation();setSweat(true);}
-},true);
-const prevBack=window.endzoneBack;
-window.endzoneBack=()=>{if(sweating){setSweat(false);return true;}return prevBack?prevBack():false;};
 
 function update(){const a=app();if(!a)return;try{renderBar(a);markLive(a);watchScores(a);subscribers.forEach(fn=>{try{fn(a);}catch(e){console.error('Endzone premium module',e);}});}catch(e){console.error('Endzone premium',e);}}
 window.addEventListener('endzone:render',update);

@@ -19,8 +19,7 @@ html #ez-compact .refresh{background:var(--soft);color:var(--on-soft);border-rad
 html #ez-compact .refresh:active{transform:scale(.9)}
 
 /* Buttons */
-html #ez-compact .continue,html #ez-compact .slipbar,html #ez-compact .ez-sweat-go{background:var(--primary);color:var(--on-primary);border-radius:10px}
-html #ez-compact .ez-sweat-go{border-radius:999px}
+html #ez-compact .continue,html #ez-compact .slipbar{background:var(--primary);color:var(--on-primary);border-radius:10px}
 html #ez-compact .betactions button{background:var(--soft);color:var(--on-soft);border:0;border-radius:10px;min-height:40px}
 html #ez-compact .betactions .deletebet{background:var(--err-soft);color:var(--err)}
 html #ez-compact .ez-share{background:var(--soft)!important;color:var(--on-soft)!important}

@@ -46,5 +46,3 @@ assert(fs.readFileSync('app/src/main/assets/premium.js','utf8').includes('shareB
 console.log('Share slip validated');
 
 
-assert(fs.readFileSync('app/src/main/assets/premium.js','utf8').includes('setSweat'),'Sweat mode missing');
-console.log('Sweat mode validated');
