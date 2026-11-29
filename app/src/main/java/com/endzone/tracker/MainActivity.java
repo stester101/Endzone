@@ -77,8 +77,6 @@ public class MainActivity extends Activity {
    html=html.replace("<script src=\"premium.js\"></script>","<script>"+asset("premium.js")+"</script>");
    html=html.replace("<link rel=\"stylesheet\" href=\"sprig.css\">","<style>"+asset("sprig.css")+"</style>");
    html=html.replace("<link rel=\"stylesheet\" href=\"ux.css\">","<style>"+asset("ux.css")+"</style>");
-   html=html.replace("<link rel=\"stylesheet\" href=\"theme-fixes.css\">","<style>"+asset("theme-fixes.css")+"</style>");
-   html=html.replace("<link rel=\"stylesheet\" href=\"desktop.css\">","<style>"+asset("desktop.css")+"</style>");
    web.loadDataWithBaseURL("https://endzone.local/",html,"text/html","UTF-8",null);
   }catch(java.io.IOException e){throw new IllegalStateException("Cannot load Endzone",e);}
  }
