@@ -31,3 +31,5 @@
 
 #ez-compact :is(.ez-seg button,.ez-chip,.ez-flag button):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){#ez-compact .ez-seg .th,#ez-compact .ez-chip{transition:none}#ez-compact .ez-chip.on{animation:none}}
+
+@media (max-width:1023.98px){#ez-compact .ez-sidebets{display:none}}

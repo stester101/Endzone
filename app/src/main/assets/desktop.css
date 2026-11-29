@@ -14,7 +14,7 @@
     border-radius: 16px;
     display: grid;
     grid-template-columns: 76px minmax(0, 1fr) 320px;
-    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr);
     column-gap: 0;
   }
 
@@ -37,10 +37,10 @@
   html body #ez-compact[data-page] .app > .bets,
   html body #ez-compact[data-page] .app > .feed,
   html body #ez-compact[data-page] .app > .stats {
-    grid-column: 2; grid-row: 3; min-height: 0;
+    grid-column: 2; grid-row: 3 / 5; min-height: 0;
     padding: 2px 12px 12px; scrollbar-gutter: stable;
   }
-  html body #ez-compact[data-page] .app > .done { grid-column: 2; grid-row: 3; align-self: end; pointer-events: none; }
+  html body #ez-compact[data-page] .app > .done { grid-column: 2; grid-row: 3 / 5; align-self: end; pointer-events: none; }
 
   /* Games: dense auto-fill grid; cards keep their own internals */
   html body #ez-compact[data-page] .app > .games {
@@ -59,10 +59,16 @@
 
   /* Right column: Your action pinned top, betslip below it */
   html body #ez-compact[data-page] .app > .ez-sweat { grid-column: 3; grid-row: 2; margin: 0 12px 8px 0; align-self: start; }
-  html body #ez-compact[data-page] .app > .slipbar,
-  html body #ez-compact[data-page] .app > .sheet.slip {
-    grid-column: 3; grid-row: 3; margin: 0 12px 0 0; align-self: start;
-  }
+  html body #ez-compact[data-page] .app > .slipbar { grid-column: 3; grid-row: 3; margin: 0 12px 8px 0; align-self: start; }
+  html body #ez-compact[data-page] .app > .sheet.slip { grid-column: 3; grid-row: 3 / 5; margin: 0 12px 0 0; align-self: start; }
+  /* Split view: open bets stay visible beside Games/Live; hidden while the slip is open or on the Bets tab */
+  html body #ez-compact[data-page] .app > .ez-sidebets { display: flex; flex-direction: column; gap: 8px; grid-column: 3; grid-row: 4; min-height: 0; overflow: auto; margin: 0 12px 12px 0; padding-right: 2px; scrollbar-gutter: stable; }
+  html body #ez-compact[data-page="bets"] .app > .ez-sidebets,
+  html body #ez-compact[data-page] .app:has(> .sheet.slip:not([hidden])) > .ez-sidebets { display: none; }
+  html body #ez-compact[data-page] .app > .ez-sidebets > h2 { margin: 2px 2px 0; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--muted); display: flex; justify-content: space-between; align-items: baseline; }
+  html body #ez-compact[data-page] .app > .ez-sidebets > h2 button { border: 0; background: none; color: var(--primary); font: 600 12px inherit; cursor: pointer; padding: 4px; }
+  html body #ez-compact[data-page] .app > .ez-sidebets > article,
+  html body #ez-compact[data-page] .app > .ez-sidebets > [data-betcard] { margin: 0; }
   html body #ez-compact[data-page] .app > .slipbar { border-radius: 14px; width: auto; }
   /* Open slip replaces the slip bar and sits inline as a panel, no backdrop */
   html body #ez-compact[data-page] .app:has(> .sheet.slip:not([hidden])) > .slipbar { display: none; }
@@ -94,7 +100,7 @@
     html body #ez-compact[data-page] .app > .bets > article:hover,
     html body #ez-compact[data-page] .app > .bets > [data-betcard]:hover {
       transform: translateY(-2px);
-      box-shadow: 0 0 0 1px color-mix(in srgb, #22d47e 45%, transparent), 0 6px 18px color-mix(in srgb, #22d47e 16%, transparent);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 45%, transparent), 0 6px 18px color-mix(in srgb, var(--primary) 16%, transparent);
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -107,7 +113,7 @@
   }
 
   /* Keyboard focus visible on rail buttons */
-  html body #ez-compact[data-page] .app > nav button:focus-visible { outline: 2px solid #22d47e; outline-offset: -2px; }
+  html body #ez-compact[data-page] .app > nav button:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
 }
 
 /* Wide screens: 4 game columns */
