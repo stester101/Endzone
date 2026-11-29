@@ -1,0 +1,116 @@
+/* Endzone desktop / Chromebook layout. CSS only; every rule is gated by min-width so phone layout is untouched.
+   Prefix P = html body #ez-compact[data-page] raises specificity above the inline <style> blocks in index.html
+   and the night/premium/sprig sheets. No colours are set here except via existing values (currentColor / inherit). */
+
+@media (min-width: 1024px) {
+  html body #ez-compact[data-page] { padding: 10px 12px; width: 100%; max-width: none; box-shadow: none; }
+
+  /* App shell: left rail | main | right column (Your action + betslip) */
+  html body #ez-compact[data-page],
+  html body #ez-compact[data-page] .app { height: var(--app-height, 100dvh) !important; }
+  html body #ez-compact[data-page] .app {
+    height: calc(var(--app-height, 100dvh) - 20px) !important;
+    max-width: 1400px; width: 100%; min-height: 0;
+    border-radius: 16px;
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr) 320px;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  /* Header across main + right column, slimmer */
+  html body #ez-compact[data-page] .app > header { grid-column: 2 / 4; grid-row: 1; padding: 10px 16px 6px; }
+
+  /* Nav becomes a vertical rail (existing buttons, still real <button>s in DOM order) */
+  html body #ez-compact[data-page] .app > nav {
+    grid-column: 1; grid-row: 1 / -1;
+    flex-direction: column; justify-content: flex-start; align-items: stretch;
+    gap: 6px; padding: 14px 8px;
+    border-top: 0; border-right: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  }
+  html body #ez-compact[data-page] .app > nav button { flex: 0 0 auto; padding: 10px 2px; }
+
+  /* Filters + main panes */
+  html body #ez-compact[data-page] .app > .filters { grid-column: 2; grid-row: 2; padding: 0 12px 8px; }
+  html body #ez-compact[data-page] .app > .pullstatus { grid-column: 2; grid-row: 2; }
+  html body #ez-compact[data-page] .app > .games,
+  html body #ez-compact[data-page] .app > .bets,
+  html body #ez-compact[data-page] .app > .feed,
+  html body #ez-compact[data-page] .app > .stats {
+    grid-column: 2; grid-row: 3; min-height: 0;
+    padding: 2px 12px 12px; scrollbar-gutter: stable;
+  }
+  html body #ez-compact[data-page] .app > .done { grid-column: 2; grid-row: 3; align-self: end; pointer-events: none; }
+
+  /* Games: dense auto-fill grid; cards keep their own internals */
+  html body #ez-compact[data-page] .app > .games {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 8px; align-content: start; align-items: start;
+  }
+  html body #ez-compact[data-page] .app > .games > article { margin: 0; min-width: 0; }
+
+  /* Bets list: two columns of bet cards */
+  html body #ez-compact[data-page] .app > .bets:not([hidden]) {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px; align-content: start; align-items: start;
+  }
+  html body #ez-compact[data-page] .app > .bets > * { min-width: 0; margin-top: 0; margin-bottom: 0; }
+  html body #ez-compact[data-page] .app > .bets > :not([data-betcard]):not(article) { grid-column: 1 / -1; }
+
+  /* Right column: Your action pinned top, betslip below it */
+  html body #ez-compact[data-page] .app > .ez-sweat { grid-column: 3; grid-row: 2; margin: 0 12px 8px 0; align-self: start; }
+  html body #ez-compact[data-page] .app > .slipbar,
+  html body #ez-compact[data-page] .app > .sheet.slip {
+    grid-column: 3; grid-row: 3; margin: 0 12px 0 0; align-self: start;
+  }
+  html body #ez-compact[data-page] .app > .slipbar { border-radius: 14px; width: auto; }
+  /* Open slip replaces the slip bar and sits inline as a panel, no backdrop */
+  html body #ez-compact[data-page] .app:has(> .sheet.slip:not([hidden])) > .slipbar { display: none; }
+  html body #ez-compact[data-page] .app > .sheet.slip {
+    position: static; inset: auto; background: none; display: block; z-index: auto;
+    max-height: 100%; min-height: 0; overflow: visible;
+  }
+  html body #ez-compact[data-page] .app > .sheet.slip .panel {
+    width: 100%; max-height: calc(var(--app-height, 100dvh) - 190px); border-radius: 16px;
+    box-shadow: 0 4px 20px #0002; transform: none !important;
+  }
+  html body #ez-compact[data-page] .app > .sheet.slip .draghandle { display: none; }
+
+  /* Every other sheet stays a modal over the app, but centred and width-limited */
+  html body #ez-compact[data-page] .app > .sheet:not(.slip) { align-items: center; justify-content: center; }
+  html body #ez-compact[data-page] .app > .sheet:not(.slip) .panel {
+    width: min(560px, calc(100% - 32px)); max-height: 88%; border-radius: 18px;
+  }
+  html body #ez-compact[data-page] .app > .sheet:not(.slip) .draghandle { display: none; }
+
+  /* Hover: soft edge glow + small lift, only for real pointers; nothing else dims */
+  @media (hover: hover) {
+    html body #ez-compact[data-page] .app > .games > article,
+    html body #ez-compact[data-page] .app > .bets > article,
+    html body #ez-compact[data-page] .app > .bets > [data-betcard] {
+      transition: transform .28s cubic-bezier(.3, 1.3, .5, 1), box-shadow .28s cubic-bezier(.65, 0, .35, 1);
+    }
+    html body #ez-compact[data-page] .app > .games > article:hover,
+    html body #ez-compact[data-page] .app > .bets > article:hover,
+    html body #ez-compact[data-page] .app > .bets > [data-betcard]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 1px color-mix(in srgb, #22d47e 45%, transparent), 0 6px 18px color-mix(in srgb, #22d47e 16%, transparent);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html body #ez-compact[data-page] .app > .games > article,
+    html body #ez-compact[data-page] .app > .bets > article,
+    html body #ez-compact[data-page] .app > .bets > [data-betcard] { transition: none; }
+    html body #ez-compact[data-page] .app > .games > article:hover,
+    html body #ez-compact[data-page] .app > .bets > article:hover,
+    html body #ez-compact[data-page] .app > .bets > [data-betcard]:hover { transform: none; }
+  }
+
+  /* Keyboard focus visible on rail buttons */
+  html body #ez-compact[data-page] .app > nav button:focus-visible { outline: 2px solid #22d47e; outline-offset: -2px; }
+}
+
+/* Wide screens: 4 game columns */
+@media (min-width: 1600px) {
+  html body #ez-compact[data-page] .app { max-width: 1760px; grid-template-columns: 92px minmax(0, 1fr) 380px; }
+}

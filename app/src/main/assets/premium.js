@@ -229,22 +229,25 @@ root.addEventListener('click',e=>{
 P.onRender(injectChips);
 
 const LAST_KEY='endzone-last-backup',MSG_KEY='endzone-import-msg';
-const betKey=b=>b.addedAt?'t'+b.addedAt:'l'+JSON.stringify([b.name,b.legs]);
+const betKey=b=>b.id?'i'+b.id:b.addedAt?'t'+b.addedAt:'l'+JSON.stringify([b.name,b.legs]);
 const betTime=b=>Math.max(num(b.editedAt),num(b.addedAt));
 const lastText=()=>{let t=0;try{t=Number(localStorage.getItem(LAST_KEY))||0;}catch(e){}return t?'Last backed up '+new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Not backed up yet';};
 function mergeBets(mine,theirs){
   const map=new Map(mine.map(b=>[betKey(b),b]));let added=0,updated=0;
-  theirs.forEach(b=>{if(!b||!Array.isArray(b.legs))return;const k=betKey(b),m=map.get(k);
+  let skipped=0;const M=window.EndzoneMarkets;
+  theirs.forEach(b=>{if(!b||!Array.isArray(b.legs)||!b.legs.length||(M&&!b.legs.every(l=>M.validate(l)))){skipped++;return;}const k=betKey(b),m=map.get(k);
     if(!m){map.set(k,b);added++;}else if(betTime(b)>betTime(m)){map.set(k,b);updated++;}});
-  return {bets:[...map.values()],added,updated};
+  return {bets:[...map.values()],added,updated,skipped};
 }
 function importText(text){
   const data=JSON.parse(text);
   if(!data||data.endzoneBackup!==1||!Array.isArray(data.bets))throw new Error('bad');
   const saved=JSON.parse(localStorage.getItem('endzone-v1')||'{}');
+  if(window.EndzoneBackup)window.EndzoneBackup('before-import',saved.bets||[]);
   const r=mergeBets(saved.bets||[],data.bets);
+  if(!r.added&&!r.updated&&r.skipped)throw new Error('none valid');
   saved.bets=r.bets;localStorage.setItem('endzone-v1',JSON.stringify(saved));
-  localStorage.setItem(MSG_KEY,r.added+' added, '+r.updated+' updated');
+  localStorage.setItem(MSG_KEY,r.added+' added, '+r.updated+' updated'+(r.skipped?', '+r.skipped+' skipped (unreadable)':'')+'. A backup was saved first.');
   location.reload();
 }
 function injectBackup(){

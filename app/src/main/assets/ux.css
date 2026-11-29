@@ -1,0 +1,33 @@
+/* Endzone browser UX layer: betslip controls and quick-entry chips.
+   Uses the Sprig tokens defined in sprig.css (light + html.night). Loaded after sprig.css. */
+#ez-compact .ez-field-label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 6px}
+
+/* Sliding segmented control (UX library: kept) */
+#ez-compact .ez-seg{position:relative;display:grid;grid-template-columns:repeat(var(--n,2),1fr);padding:4px;background:var(--sunken);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+#ez-compact .ez-seg .th{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/var(--n,2));background:var(--surface);border:1px solid var(--primary);border-radius:9px;box-shadow:var(--sh-md);transform:translateX(calc(var(--i,0)*100%));transition:transform .45s var(--spring)}
+#ez-compact .ez-seg button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;border:0;background:transparent;font:600 14px/1.2 inherit;color:var(--muted);cursor:pointer;transition:color .6s var(--smooth)}
+#ez-compact .ez-seg button small{font-weight:500;font-size:11px;opacity:.8}
+#ez-compact .ez-seg button[aria-pressed="true"]{color:var(--text)}
+#ez-compact .ez-seg button:disabled{cursor:not-allowed;opacity:.45}
+
+/* Chips: fold sizes, quick stakes and odds. Outline when selected, then a small tilt as the second movement. */
+#ez-compact .ez-folds,#ez-compact .ez-quick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+#ez-compact .ez-chip{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:40px;min-width:56px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font:600 13px/1.15 inherit;cursor:pointer;transition:border-color .6s var(--smooth),color .6s var(--smooth),background-color .6s var(--smooth),transform .45s var(--spring)}
+#ez-compact .ez-chip small{font-size:10px;font-weight:500;opacity:.8}
+#ez-compact .ez-chip.on,#ez-compact .ez-chip[aria-pressed="true"]{border-color:var(--primary);color:var(--text);background:var(--soft);animation:ez-tick .5s var(--spring)}
+#ez-compact .ez-chip:active{transform:scale(.96)}
+@keyframes ez-tick{0%{transform:scale(1)}45%{transform:rotate(-4deg) scale(1.05)}100%{transform:none}}
+@media (hover:hover){#ez-compact .ez-chip:hover{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 14%,transparent)}}
+#ez-compact .fold-hint{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin:2px 0 8px}
+#ez-compact .ez-quick-label{flex-basis:100%;font-size:11px;color:var(--muted);margin:2px 0 0}
+
+/* Leg flags (finished fixture, void needing odds) */
+#ez-compact .ez-flag{display:block;margin-top:6px;padding:6px 10px;border-radius:10px;background:var(--amber);color:var(--on-amber);font-size:12px;line-height:1.4}
+#ez-compact .ez-flag button{margin-left:6px;border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:2px 10px;font:600 12px inherit;cursor:pointer;min-height:28px}
+
+/* Button that becomes its own confirm (UX library: picked) */
+#ez-compact .ez-arm{transition:background-color .3s var(--out),color .3s var(--out),border-radius .3s var(--out)}
+#ez-compact .ez-arm.armed{background:var(--err)!important;color:#fff!important;border-radius:8px}
+
+#ez-compact :is(.ez-seg button,.ez-chip,.ez-flag button):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#ez-compact .ez-seg .th,#ez-compact .ez-chip{transition:none}#ez-compact .ez-chip.on{animation:none}}
