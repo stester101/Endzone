@@ -1,0 +1,132 @@
+# Endzone browser — development record
+
+Last updated: 2026-11-29. Working copy: `C:\Users\stest\Repos\Endzone-browser` (fresh clone of github.com/stester101/Endzone).
+- Development branch: **`browser/dev`**, local only and **not pushed**.
+- No APK built. `friends-edition` untouched. The original local repo `C:\Users\stest\Repos\Endzone` was not modified.
+
+## 0. Status
+| Commit | Change |
+|---|---|
+| `b886dd5` | Branch from `redesign/premium-2` plus the cherry-picked browser spread commit (`17f7bd5`). Resolved a trivial CSS conflict. |
+| `ff17ece` | Removed sweat mode: JS, button, tour step, CSS, and the check-app assertion. The action bar, share slip, tour and export/merge import are kept. Android `keepAwake` bridge code is left in Java, unused. |
+| `cdf4dfb` | Settlement fix (see the decisions below). Adds `outcome()`, `returnInfo()` and `effectiveReturn()` in markets.js, and postponed and cancelled flags in espn.js. `returnOf` now uses the void-adjusted return. New test `scripts/check-settlement.cjs`. |
+| `d0cabf3` | Single-bet return is calculated from stake × odds. A typed bookmaker return overrides it and shows a hint if it differs by more than 1%. Duplicate legs are blocked on save. |
+
+**Next:** the rest of the backlog in §7. Deployment to GitHub Pages is waiting for push approval.
+
+Labels: **[V]** verified in code or by running it · **[H]** historical requirement from the handover · **[P]** proposed.
+
+## 1. Repository state [V]
+| Ref | Head | Notes |
+|---|---|---|
+| `origin/main` | `17f7bd5` (2026-11-15) "Add spread betting to browser version" | Matches the handover head. |
+| `origin/redesign/premium-2` | `7ede856` (2026-11-15) | 18 commits not on main: night theme, premium.js, sweat mode, share slip, tour, export/merge import, sprig.css. **It does not include `17f7bd5`.** Merge-base `43b081e`. |
+| `origin/friends-edition` | `2ec22c7` | Do not touch. |
+| Local `C:\Users\stest\Repos\Endzone` | branch `overnight/t3-endzone` = `7ede856`; worktree `_t1wt` on `overnight/t1-bug-hunter` (12 unpushed commits: sweat mode, refresh carry-over fix) | Left alone. Local `main` is one commit behind origin. |
+
+## 2. Stack [V]
+- A single-page app in `app/src/main/assets/`: `index.html` (200 KB of inline JS and CSS), `markets.js` (market definitions, progress, settlement, system folds), `espn.js` (ESPN adapter), `stats.js`, `lucide.min.js`. No build step and no framework.
+- Android is a thin WebView wrapper (`MainActivity.java`). The browser and the APK share the same files.
+- Browser run: serve `app/src/main/assets` statically (for example `npx http-server app/src/main/assets -p 8137 -c-1`). Verified working on 2026-11-29 with week 12 live data, and no console errors.
+- Tests: `node scripts/check-*.cjs`. All 7 passed on main on 2026-11-29. There is no spread settlement test.
+- CI: `.github/workflows/android.yml` builds an APK and publishes a release on every push to `main`. **A push to main ships an APK**, so browser work stays on a branch.
+
+## 3. Persistence and feed [V]
+- localStorage keys:
+  - `endzone-v1` = {bets, draft, prefs, settings, draftName, nameEdited, slipConfig, gameData}.
+  - `endzone-backup-before-v2` (a one-time copy).
+  - `endzone-espn-cache` and `endzone-probability-history`.
+- No schema version, no migrations, and no stable bet IDs (bets are identified by array index and name).
+- ESPN feed: `site.api.espn.com/apis/site/v2/sports/football/nfl/` returns `Access-Control-Allow-Origin: *`, so **no proxy is needed**. Scores refresh every 30 s while the page is visible.
+- The browser does not receive Android data. Moving bets requires export/import, and that exists only on premium-2.
+
+## 4. Deployed preview [V]
+`endzone-browser-preview…chatgpt.site` returns 401 (ChatGPT sign-in), so it could not be compared with the repo. Treat it as unverified.
+
+## 5. Betslip flow as implemented [V]
+- **Entry:**
+  - Tap a team on a game card to add a moneyline leg.
+  - In the slip, use **+ Team scoring markets** (a sheet with Market and Games dropdowns), **+ Existing bet selections**, or **+ Add selection** (the compose sheet for spread, combo and player legs).
+  - JSON import fills the draft for review.
+- **Structure:** a `<select>` (One accumulator / System) plus a Fold-size `<select>`. It is still a dropdown.
+- **Odds:**
+  - Single mode: a total-odds field. Potential return is **required**, and stake and odds are optional.
+  - System mode: odds per leg and a stake per bet.
+- **Save:** "Confirm bet" or "Create N bets" saves, clears the inputs and switches to Bets. The draft legs persist across a reload, but stake, odds and return do not.
+- **Edit** works through editBet. **Delete** has no confirmation and a single-slot Undo.
+- **Import:** JSON only; paste import is absent on main. The text is kept on error and is not cleared after a successful read until save.
+- **Export:** premium-2 only.
+
+## 6. Findings (ranked)
+| # | Sev | Finding | Status |
+|---|---|---|---|
+| 1 | High | ✅ FIXED cdf4dfb — Spread push settles as **won**: `settle()` maps `void` to `won`, so at 27-20 a −7 leg is "won". This contradicts commit `17a23cc`. | [V] reproduced in node |
+| 2 | High | Main and premium-2 have diverged. Browser spread support is on main only, and export, merge import and sweat mode are on premium-2 only. | [V] |
+| 3 | High | premium-2 import has no validation or backup. The loader drops **all** bets if any leg is malformed, and the next save writes `[]`. | [P] by reading, unverified |
+| 4 | Med | ✅ FIXED cdf4dfb — A moneyline tie stays `open` forever. Postponed games stay upcoming. A cancelled game reported as `post` may settle as 0-0 and lose. | Tie [V]; the rest by reading |
+| 5 | Med | The return is a static stored number. Voiding a leg later does not recalculate it, and projected and settled returns are not separated. | by reading |
+| 6 | Med | saveDraft has no duplicate-leg or same-game conflict check (for example both teams to win). Finished games can be added. | by reading |
+| 7 | Med | System-mode hint is hard-coded: "7 selections + 6-folds = 7 separate bets" shows with 1 selection, next to an empty fold-size list. | [V] in UI |
+| 8 | Med | Desktop or Chromebook shows a phone-width column centred on a wide screen. | [V] at 1024 px |
+| 9 | Low | Delete has no confirmation and a single Undo. No stable bet IDs, with name clashes. One stale backup. | by reading |
+| 10 | Low | UI: three "add" buttons in the slip; "Stakeoptional" label spacing; truncated odds placeholder; `<select>` elements with no accessible label; draft stake/odds lost on reload; collapsed slip bar may cover the Live nav button. | [V] in UI (slip bar overlap unverified) |
+
+## 7. Prioritised backlog [P]
+Done items are marked ✅.
+1. ✅ Browser branch. ✅ Spread and settlement regression tests.
+2. ✅ Fixed settlement and void-adjusted returns. Still to do:
+   - A UI prompt when a void leg can't be adjusted (no per-leg odds).
+   - Show the settled return against the projected return on bet cards.
+   - Handle a spread push inside a combo.
+3. Betslip UX:
+   - Segmented buttons for structure and fold size, with dynamic hint text (bug #7).
+   - One "Add selection" entry with market chips.
+   - ✅ Return from stake × odds.
+   - Persist stake and odds in the draft.
+   - ✅ Duplicate-leg block.
+   - A warning when adding finished or stale fixtures (verified: a finished game can be added and settles immediately).
+4. Data safety:
+   - Stable bet IDs and `schemaVersion` with a migration.
+   - A rolling backup before every import or migration.
+   - Per-bet validation on load (quarantine bad bets, never wipe them all).
+   - Confirm deletes and keep a multi-level Undo.
+5. Export and merge import on the browser build (from premium-2), hardened.
+6. Desktop layout: multi-column Games, with the slip as a side panel at ≥1024 px.
+7. Accessibility labels, and a check of the slip bar overlap.
+8. Games, Live and Stats parity review against Android.
+
+## 8. Decisions (2026-11-29)
+- **Base:** premium-2 features plus browser spread. Remove sweat mode, and keep import and export.
+- **Settlement:** Simon said "fix all the logic relating to bets". The rules applied (engineering defaults, change on request):
+  - A manual leg result always wins.
+  - Spread push → void at 1.0.
+  - Moneyline tie at final → void at 1.0.
+  - ESPN `STATUS_CANCELED` or abandoned → void.
+  - `STATUS_POSTPONED` → pending, and the game shows "Postponed" instead of a 0-0 final.
+  - Missing data never settles a leg as lost.
+  - The stored bet state stays `open/won/lost` for compatibility. A bet with every leg won or void counts as `won`, and its return is reduced to stake × the non-void odds.
+  - If a leg is void but there are no per-leg odds (a total-odds accumulator), the stored return is kept and flagged `adjustable:false`. The UI prompt for this is still to do.
+  - Player did-not-play still settles as lost (ESPN gives no reliable DNP signal). Change it manually.
+- **Return entry:** auto-calculated, with an override.
+- **Hosting:** GitHub Pages from a branch. The repo is public, so the site would be public. Not yet deployed.
+
+## 9. Android parity log
+- Any change to `markets.js` or `index.html` also changes the APK on its next build. No APK will be built until authorised.
+
+## 10. Tests run
+- 2026-11-29: `node scripts/check-*.cjs` on main ran 7 of 7 and all passed.
+- Node reproduction of spread push and moneyline tie (finding 1 and 4).
+- On `browser/dev`, 2026-11-29:
+  - All 8 check scripts pass, including the new `check-settlement.cjs`.
+  - Browser smoke test at localhost:8137 with live week 12 data:
+    - No console errors, and sweat mode is absent.
+    - Adding a leg with stake 10 and odds 5/2 auto-calculated £35.00.
+    - A typed override of 40 showed the mismatch hint.
+    - The saved bet persisted across a reload.
+  - The test bet was then removed from local storage.
+
+## 11. How to run
+```
+npx http-server app/src/main/assets -p 8137 -c-1
+node scripts/check-settlement.cjs   # plus the other scripts/check-*.cjs
+```
