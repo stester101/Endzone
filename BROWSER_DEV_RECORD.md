@@ -12,6 +12,7 @@ Last updated: 2026-11-29. Working copy: `C:\Users\stest\Repos\Endzone-browser` (
 | `cdf4dfb` | Settlement fix (see the decisions below). Adds `outcome()`, `returnInfo()` and `effectiveReturn()` in markets.js, and postponed and cancelled flags in espn.js. `returnOf` now uses the void-adjusted return. New test `scripts/check-settlement.cjs`. |
 | `d0cabf3` | Single-bet return is calculated from stake × odds. A typed bookmaker return overrides it and shows a hint if it differs by more than 1%. Duplicate legs are blocked on save. |
 | `3af224f` | Betslip and data safety (details below). |
+| `d238128` | UX pass (details below). |
 | `18d08fc` | Desktop split view: at 1024 px or wider, open bets stay in the right column beside Games and Live. The hover glow uses theme colours. |
 
 **`3af224f` in detail**
@@ -38,7 +39,43 @@ Last updated: 2026-11-29. Working copy: `C:\Users\stest\Repos\Endzone-browser` (
 
 **Android parity:** `MainActivity` now inlines `ux.css` and `desktop.css` the same way as `sprig.css`. This is untested because no APK has been built.
 
-**Next:** the full UX review (Agent C) and the follow-up fixes; a decision on prefilling DraftKings odds from ESPN. Deployment to GitHub Pages is waiting for push approval.
+**`d238128` UX pass** (from Agent C's walkthrough; desktop and theme CSS by Agent D)
+- **Header:**
+  - Settings gear added. Export and Import were previously unreachable.
+  - Visible light/night button.
+- **Navigation:** the tabs could lock if a page animation never finished. They now unlock after 0.5 s.
+- **Slip:**
+  - Confirm is sticky and shows the return ("Confirm bet · returns £12.50").
+  - The three add buttons are one row: + Selection / + Each team / + Copy bet.
+  - The slip opens automatically on desktop when you add a leg.
+  - A "Remove" button for finished-game legs.
+  - Stake chips sit on their own full-width row.
+  - Leg Edit and × buttons are 36 px.
+- **Builder:**
+  - Opens on the game you last touched, or straight from a game card via "+ Spread, player or other bet".
+  - Team buttons show team names (bug: they showed records).
+  - Market chips: Win, Spread, Anytime TD, Rush, Rec and Pass yds, 20+ pts. The full list stays in a select.
+  - Team tap buttons replace the dropdown.
+  - Spread line chips centred on the ESPN/DraftKings line, which is auto-selected (decision: prefill spread lines only, not odds). Switching team flips the sign.
+  - Player target chips (Anytime/2+/3+, yardage and reception milestones).
+- **Settlement wording:** a push shows "Push · void (odds 1.0)".
+- **CSS (Agent D):**
+  - Bets in 3 columns at 1280 px, and the sort strip as one compact row.
+  - Fixed expanded bet cards overlapping the next card.
+  - Live tab in 2 columns.
+  - Light-theme status chips use the theme tokens.
+  - The stake label no longer overlaps its input on mobile.
+- **Taps for a spread leg:** about 13 taps and 9 keystrokes before; 5 taps and no typing now (measured).
+
+**Still open (UX backlog):**
+- Filters and Sort are full-screen sheets. Desktop needs popovers, and Sort takes 4 taps.
+- Two sort vocabularies on Bets (header strip and Sort sheet).
+- Box score is a modal; it should be a side drawer on desktop.
+- Stats is a long single column, not linked to bets.
+- Player picker is a datalist; it should be a chip list of likely scorers.
+- An "odds needed" hint on collapsed bet cards when a void leg can't be priced.
+
+**Next:** the remaining UX backlog above. Deployment to GitHub Pages is waiting for push approval.
 
 Labels: **[V]** verified in code or by running it · **[H]** historical requirement from the handover · **[P]** proposed.
 
