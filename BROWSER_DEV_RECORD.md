@@ -215,3 +215,26 @@ Done items are marked ✅.
 npx http-server app/src/main/assets -p 8137 -c-1
 node scripts/check-settlement.cjs   # plus the other scripts/check-*.cjs
 ```
+
+## Correction (2026-11-29, Simon's feedback)
+Simon: the original UI (pills, indicators, colours, layout) was fine. Only the betting functions and flow needed fixing. The visual changes were a mistake and have been reverted in `07998c6`.
+- **Removed:**
+  - `desktop.css` (rail nav, grids, popovers, drawer) and `theme-fixes.css`.
+  - The desktop split view, the extra theme button, the sort label renames, the add-button relabelling, and slip auto-open.
+- **`ux.css`:** now layout-only. New controls use the app's own `.ez-chip` pills. Previously ux.css overrode `.ez-chip`, which changed the original status pills.
+- **Kept (functional):**
+  - Settlement fixes and void-adjusted returns.
+  - Data safety (quarantine, IDs, backups, validated import).
+  - Return auto-calculation.
+  - Duplicate-leg block.
+  - Finished-game warning and Remove.
+  - Void and DNP prompts.
+  - Tap-twice delete with multi-level undo.
+  - Stake chips and the structure / fold pills.
+  - Sticky Confirm.
+  - Builder chips (market, team, line, player, target) and the ESPN spread line.
+  - Stats ordering (your games first).
+  - Settings gear: Export/Import were otherwise unreachable.
+- **New betting flow:** each slip leg has a To win / Spread switch. Tapping Spread converts the leg and pre-selects the ESPN/DraftKings line, with ±1 line chips beside it. A spread is now 2 taps (team, Spread) from the game card. Tapping the team again removes it.
+- **Shelved:** `design/betting-mockup.html` (rejected direction, kept for reference only).
+- **Verified:** side-by-side against `ff17ece` at 1366 px (same layout), and all 8 checks pass.
