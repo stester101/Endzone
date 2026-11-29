@@ -248,3 +248,12 @@ Simon: the original UI (pills, indicators, colours, layout) was fine. Only the b
   - `espn.js detail()` now stores `g.leaders` and `g.injuries`.
 - **Builder:** the "Requirement 1" header is hidden for single bets, and the chips are compact. Styling is still the app's own pills.
 - **Measured:** an Anytime TD leg takes 5 taps (team, slip, + Player, player, Add) and no typing.
+
+## Team markets flow (2026-11-29)
+- **Team scoring markets sheet (the "each team" bulk route):**
+  - The 23-option market dropdown is replaced by tap pills in groups: Points 10+ to 40+, Touchdowns 1+ to 4+, Rushing TD, Field goals, and Halves & quarters.
+  - Games scope is pills too: 5pm, 5pm + late games, All games, Pick games. Pick games shows one pill per game with its kick-off.
+  - The original selects are kept hidden as the source of state, so settlement and build logic are unchanged.
+- **`+ Team` on each slip leg:** opens the builder for that game and team with the same grouped team-market pills. The builder's "Team" market pill lights up for any team market.
+- **Look:** app pills only, compact size.
+- **Verified in browser:** sheet with 2+ TDs, Pick games and one game gives 2 legs. Through + Team, TD 1+ adds a td1 leg. All 8 checks pass.
