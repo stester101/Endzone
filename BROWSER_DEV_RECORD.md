@@ -67,15 +67,25 @@ Last updated: 2026-11-29. Working copy: `C:\Users\stest\Repos\Endzone-browser` (
   - The stake label no longer overlaps its input on mobile.
 - **Taps for a spread leg:** about 13 taps and 9 keystrokes before; 5 taps and no typing now (measured).
 
-**Still open (UX backlog):**
-- Filters and Sort are full-screen sheets. Desktop needs popovers, and Sort takes 4 taps.
-- Two sort vocabularies on Bets (header strip and Sort sheet).
-- Box score is a modal; it should be a side drawer on desktop.
-- Stats is a long single column, not linked to bets.
-- Player picker is a datalist; it should be a chip list of likely scorers.
-- An "odds needed" hint on collapsed bet cards when a void leg can't be priced.
+**UX backlog completed** (2026-11-29; the desktop CSS for this round is by Agent E)
+- **Filters, Sort and Settings** are a 360 px popover on desktop instead of a full-screen sheet. Phone is unchanged.
+- **Sort:**
+  - One vocabulary: Win %, Needs, Return, Stake, Legs, Name, Newest.
+  - The active chip shows ↑ or ↓, and tapping it again reverses the order (1 tap instead of 3).
+  - The header strip says "Name" instead of "Bet".
+- **Box score** is a 440 px right-side drawer on desktop, so the games grid stays visible.
+- **Stats:**
+  - 2-column chart grid at 1366 px.
+  - Games you have bets on come first. Per-game linked bets already existed.
+- **Player picker:** chips for the 8 likely players for the chosen market and team (QB for passing; RB/QB for rushing; WR/TE/RB for receiving; RB/WR/TE/QB for TDs). Anytime TD leg: 6 taps and no typing, previously 14+.
+- **Bet cards:** the return shows ⚠ when a void leg can't be priced automatically.
 
-**Next:** the remaining UX backlog above. Deployment to GitHub Pages is waiting for push approval.
+**Known minor issues:**
+- The popover can overlap the header's Filter and Sort buttons while it is open.
+- Player chip ranking uses roster order when ESPN has no stats yet.
+- In a hidden browser pane, CSS animations don't run, so the drawer measures off-screen. It is fine when the pane is visible (Agent E verified this).
+
+**Next:** deployment to GitHub Pages is waiting for push approval. After that: Android parity review and the APK build, when authorised.
 
 Labels: **[V]** verified in code or by running it · **[H]** historical requirement from the handover · **[P]** proposed.
 

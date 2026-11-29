@@ -130,6 +130,37 @@
   }
   html body #ez-compact[data-page] .app > .sheet:not(.slip) .draghandle { display: none; }
 
+  /* Options (Filters / Sort / Settings): compact popover under the header, top-right, clear of the right column */
+  html body #ez-compact[data-page] .app > .sheet.options { background: color-mix(in srgb, var(--text, #15281d) 8%, transparent); align-items: flex-start; justify-content: flex-end; }
+  html body #ez-compact[data-page] .app > .sheet.options .panel {
+    position: absolute; top: 64px; right: 344px; width: 360px; max-width: calc(100% - 32px); max-height: 70vh; overflow: auto;
+    border-radius: 16px; box-shadow: var(--sh-lg, 0 12px 32px #0003); border: 1px solid var(--line, transparent);
+    transform-origin: top right; animation: ez-pop .22s var(--out, cubic-bezier(.2, .8, .2, 1)) both;
+  }
+  html body #ez-compact[data-page] .app > .sheet.options[data-type="settings"] .panel { width: 420px; }
+
+  /* Box score: right-side drawer, games grid stays visible on the left */
+  html body #ez-compact[data-page] .app > .sheet.score-sheet { background: color-mix(in srgb, var(--text, #15281d) 6%, transparent); align-items: stretch; justify-content: flex-end; }
+  html body #ez-compact[data-page] .app > .sheet.score-sheet .panel {
+    width: 440px; max-width: 100%; height: 100%; max-height: none; overflow: auto; border-radius: 16px 0 0 16px;
+    box-shadow: var(--sh-lg, -8px 0 32px #0003); animation: ez-drawer .32s var(--smooth, cubic-bezier(.65, 0, .35, 1)) both;
+  }
+
+  /* Stats: per-game charts side by side (SVG charts use viewBox, so they scale to the card) */
+  html body #ez-compact[data-page="stats"] .app > .stats .stats-cards {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 12px; align-items: start;
+  }
+  html body #ez-compact[data-page="stats"] .app > .stats .stats-cards > * { min-width: 0; margin: 0; }
+  html body #ez-compact[data-page="stats"] .app > .stats .stats-cards > .stats-chart-empty { grid-column: 1 / -1; }
+  html body #ez-compact[data-page="stats"] .app > .stats .stats-chart { width: 100%; height: auto; max-width: 100%; }
+
+  @keyframes ez-pop { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: none; } }
+  @keyframes ez-drawer { from { transform: translateX(100%); } to { transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    html body #ez-compact[data-page] .app > .sheet.options .panel,
+    html body #ez-compact[data-page] .app > .sheet.score-sheet .panel { animation: none; }
+  }
+
   /* Hover: soft edge glow + small lift, only for real pointers; nothing else dims */
   @media (hover: hover) {
     html body #ez-compact[data-page] .app > .games > article,
