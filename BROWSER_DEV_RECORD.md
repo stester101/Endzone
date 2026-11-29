@@ -11,8 +11,34 @@ Last updated: 2026-11-29. Working copy: `C:\Users\stest\Repos\Endzone-browser` (
 | `ff17ece` | Removed sweat mode: JS, button, tour step, CSS, and the check-app assertion. The action bar, share slip, tour and export/merge import are kept. Android `keepAwake` bridge code is left in Java, unused. |
 | `cdf4dfb` | Settlement fix (see the decisions below). Adds `outcome()`, `returnInfo()` and `effectiveReturn()` in markets.js, and postponed and cancelled flags in espn.js. `returnOf` now uses the void-adjusted return. New test `scripts/check-settlement.cjs`. |
 | `d0cabf3` | Single-bet return is calculated from stake × odds. A typed bookmaker return overrides it and shows a hint if it differs by more than 1%. Duplicate legs are blocked on save. |
+| `3af224f` | Betslip and data safety (details below). |
+| `18d08fc` | Desktop split view: at 1024 px or wider, open bets stay in the right column beside Games and Live. The hover glow uses theme colours. |
 
-**Next:** the rest of the backlog in §7. Deployment to GitHub Pages is waiting for push approval.
+**`3af224f` in detail**
+- **Betslip:**
+  - The bet-structure dropdown is replaced by a sliding Accumulator / System switch (UX library: sliding segmented control). System is disabled with fewer than 2 legs.
+  - Fold sizes are tap chips showing the bet count, with a dynamic hint (the hard-coded "7 selections" text is gone).
+  - One-tap stake chips: £1, £2, £5, £10, £20 and the last used stake.
+  - A warning when a slip includes a finished game.
+- **Bet cards:**
+  - An amber prompt when a void leg can't be priced automatically (no odds per leg), with Edit return.
+  - A "No ESPN record — Mark void" one-tap for player legs on finished games.
+- **Delete:** the button becomes its own confirm ("Tap again to delete", reverts after 3 s), and Undo now covers up to 20 deletes.
+- **Data:**
+  - Load keeps every readable bet. Unreadable bets go to `endzone-quarantine-<ts>` instead of wiping all bets.
+  - Every bet gets a stable `id`, including new and duplicated bets.
+  - Rolling backups in `endzone-backups`: daily, plus one before each import, last 5 kept.
+  - Import validates each leg, merges by `id`, reports skipped bets, and refuses a file with nothing valid.
+- **Desktop (`desktop.css`, by Agent B):**
+  - Left nav rail.
+  - Games grid with 2 columns at 1024 px, 3 at 1280 px and 4 at 1600 px.
+  - Bets in 2 columns, and the betslip as an inline right panel.
+  - Phone layout unchanged.
+- **New `ux.css`:** Sprig tokens, smooth/spring curves, reduced-motion respected.
+
+**Android parity:** `MainActivity` now inlines `ux.css` and `desktop.css` the same way as `sprig.css`. This is untested because no APK has been built.
+
+**Next:** the full UX review (Agent C) and the follow-up fixes; a decision on prefilling DraftKings odds from ESPN. Deployment to GitHub Pages is waiting for push approval.
 
 Labels: **[V]** verified in code or by running it · **[H]** historical requirement from the handover · **[P]** proposed.
 
