@@ -276,3 +276,13 @@ Simon: the original UI (pills, indicators, colours, layout) was fine. Only the b
   - When every leg has odds, the total odds become their product (shown to 4 dp) and the return recalculates.
 - **Placed date (`addedAt`):** now reset only when the selections themselves change (game, side or market). Results, odds and line corrections keep the original date, so the 7-day P&L stays right. Any leg change still re-settles the bet.
 - **Verified:** a seeded £10 bet at odds 3 opened with "Auto: 30.00". £5 with legs at 10/11 and Evs auto-returns £19.09. Won and a -3.5 line saved correctly. All 8 checks pass.
+
+## Live bet tracking (2026-11-29)
+Audited against live games (NE@LAC, WSH@ARI, SEA@SF) using seeded test bets, which were removed afterwards.
+- **Spread legs are named by team:** "LAC +3.5 spread" instead of "Home +3.5 spread".
+- **Single-target legs say what they need,** instead of "0 / 1 targets met":
+  - Spread: "Needs 3.5 more points to cover" with the margin (-3.5) as the value. When ahead: "Covering by X · provisional until full time". On the number: "Exactly on the line · would be a push now".
+  - Points: "13 more pts needed" with the value 7/20.
+- **Multi-target legs** (each half, every quarter) name the outstanding target, e.g. "1/2 met · 2nd half: not started", or the target that was missed.
+- **Bet card summary** uses settlement outcomes: "1/3 won", "· 1 void", "Leg lost", "All won". This replaces "2 left".
+- **Live feed:** already met the handover (TD/FG with scorer, QB and yards, and no redundant score-change text). No change.
