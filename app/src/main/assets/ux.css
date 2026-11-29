@@ -19,3 +19,4 @@
 #ez-compact .requirements .requirement-row:only-child .requirement-head{display:none}
 #ez-compact .compose-body .ez-chip{min-height:34px;padding:4px 12px;font-size:13px}
 #ez-compact .team-market-body .ez-chip{min-height:34px;padding:4px 12px;font-size:13px}#ez-compact .team-market-body .ez-quick small{display:inline;margin-left:4px}
+#ez-compact .ez-oddsother{width:130px;min-height:30px;font:inherit;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit}

@@ -257,3 +257,11 @@ Simon: the original UI (pills, indicators, colours, layout) was fine. Only the b
 - **`+ Team` on each slip leg:** opens the builder for that game and team with the same grouped team-market pills. The builder's "Team" market pill lights up for any team market.
 - **Look:** app pills only, compact size.
 - **Verified in browser:** sheet with 2+ TDs, Pick games and one game gives 2 legs. Through + Team, TD 1+ adds a td1 leg. All 8 checks pass.
+
+## Odds entry (2026-11-29)
+- **Odds pill on each slip leg** (accumulator mode): tap "Add odds" and pick from 12 common fractional prices (1/2 to 5/2, including Evs), or type another in "Other".
+  - A newly tapped leg opens its picker, and after you pick it jumps to the next leg without odds.
+  - Leg odds multiply into the total and the return, using the existing `computedDraftOdds`.
+  - Legs save `odds` (decimal) plus `oddsText` (as entered). That gives void-adjusted returns per-leg odds automatically.
+- **Builder:** the same odds pills sit under the quoted-odds field.
+- **Verified:** 2-leg acca at 5/6 and 6/4 with a £10 stake returns £45.83 (8 taps, no typing). All 8 checks pass.
