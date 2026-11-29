@@ -265,3 +265,14 @@ Simon: the original UI (pills, indicators, colours, layout) was fine. Only the b
   - Legs save `odds` (decimal) plus `oddsText` (as entered). That gives void-adjusted returns per-leg odds automatically.
 - **Builder:** the same odds pills sit under the quoted-odds field.
 - **Verified:** 2-leg acca at 5/6 and 6/4 with a £10 stake returns £45.83 (8 taps, no typing). All 8 checks pass.
+
+## Editing saved bets (2026-11-29)
+- **Bug fixed:** the editor pre-filled the old stored return, so changing the stake or odds still saved the old return. If the stored return equals stake × odds, the field now opens blank and auto-calculates ("Auto: £x, type to override"), with the same mismatch hint as the slip.
+- **Stake pills:** £1, £2, £5, £10, £20.
+- **Per-leg editing:**
+  - Result pills: Auto, Won, Lost, Void (manual settlement).
+  - An odds pill with the 12 common prices.
+  - Spread line nudges of ±0.5 and ±1.
+  - When every leg has odds, the total odds become their product (shown to 4 dp) and the return recalculates.
+- **Placed date (`addedAt`):** now reset only when the selections themselves change (game, side or market). Results, odds and line corrections keep the original date, so the 7-day P&L stays right. Any leg change still re-settles the bet.
+- **Verified:** a seeded £10 bet at odds 3 opened with "Auto: 30.00". £5 with legs at 10/11 and Evs auto-returns £19.09. Won and a -3.5 line saved correctly. All 8 checks pass.
