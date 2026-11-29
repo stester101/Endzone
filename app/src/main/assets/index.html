@@ -42,7 +42,7 @@ try{const saved=JSON.parse(localStorage.getItem('endzone-v1')||'null');if(saved)
 window.endzoneBack=()=>{const sheet=[...root.querySelectorAll('.sheet')].find(s=>!s.hidden);if(sheet){if(sheet.classList.contains('compose-sheet'))cancelCompose();else{sheet.hidden=true;}return true;}if(backStack.length){root.querySelector('[data-back]')?.click();return true;}if(view!=='games'){view='games';render();return true;}return false;};
 const game=id=>games.find(g=>g.id===id)||savedGameData[id]||legacyGames.find(g=>g.id===id)||{id,a:'—',h:'—',an:'Awaiting ESPN',hn:'Awaiting ESPN',as:0,hs:0,p:null,state:'upcoming',clock:'Awaiting ESPN',time:0},code=(g,s)=>s==='away'?g.a:g.h,score=(g,s)=>s==='away'?g.as:g.hs;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const returnOf=b=>Number.isFinite(b.returnOverride)?b.returnOverride:Number.isFinite(b.stake)&&Number.isFinite(b.odds)?b.stake*b.odds:NaN;
+const returnOf=b=>EndzoneMarkets.effectiveReturn(b,game);
 const legKey=l=>EndzoneMarkets.key(l),marketLabel=l=>EndzoneMarkets.label(l);
 const money=n=>Number.isFinite(n)?'£'+n.toFixed(2):'—',margin=l=>{const g=game(l.game),p=EndzoneMarkets.progress(l,g);return p?p.delta:score(g,l.side)-score(g,l.side==='away'?'home':'away');};
 function signal(l){const g=game(l.game),p=EndzoneMarkets.progress(l,g);if(p)return{cls:p.cls,text:p.text};const d=margin(l);return{cls:g.state==='upcoming'?'future':d>0?'good':d<0?'bad':'pending',text:g.state==='upcoming'?'—':d>0?'+'+d:d<0?String(d):'0'};}
